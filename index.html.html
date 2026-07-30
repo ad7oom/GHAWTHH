@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<!-- saved from url=(0078)https://309cbb83-1e45-4500-a0fa-6da139a8ffad-00-1mnvcoz5txv4z.pike.replit.dev/ -->
+<html lang="ar" dir="rtl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>غوث AI — بوابة الدخول الآمن</title>
+  <script src="./غوث AI — بوابة الدخول الآمن_files/saved_resource"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./غوث AI — بوابة الدخول الآمن_files/css2" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;font-family:'Cairo',system-ui,sans-serif;}
+    body{background:#0F172A;min-height:100vh;margin:0;}
+
+    .grid-bg{
+      background-image:
+        linear-gradient(rgba(255,138,0,.04) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,138,0,.04) 1px,transparent 1px);
+      background-size:40px 40px;
+    }
+
+    .orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.15;pointer-events:none;z-index:0;}
+    .orb-1{width:520px;height:520px;background:#FF8A00;top:-120px;right:-120px;}
+    .orb-2{width:420px;height:420px;background:#7c3aed;bottom:-80px;left:-80px;}
+    .orb-3{width:280px;height:280px;background:#0369a1;top:45%;left:45%;}
+
+    @keyframes scanline{from{top:-4px}to{top:100%}}
+    .scanline{animation:scanline 3s linear infinite;position:absolute;right:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,rgba(255,138,0,.5),transparent);pointer-events:none;}
+
+    @keyframes borderGlow{
+      0%,100%{box-shadow:0 0 20px rgba(255,138,0,.12),inset 0 0 20px rgba(255,138,0,.03);}
+      50%{box-shadow:0 0 45px rgba(255,138,0,.28),inset 0 0 30px rgba(255,138,0,.06);}
+    }
+    .glow-card{animation:borderGlow 3s ease-in-out infinite;}
+
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+    .blink{animation:blink 1.4s infinite;}
+
+    .tab-active{background:rgba(255,138,0,.15);color:#FB923C;border-color:#FF8A00;}
+    .tab-inactive{background:transparent;color:#64748b;border-color:transparent;}
+
+    input:focus{box-shadow:0 0 0 2px rgba(255,138,0,.4);outline:none;}
+
+    @keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(8px)}40%,80%{transform:translateX(-8px)}}
+    .shake{animation:shake .4s ease;}
+
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .spinner{animation:spin .8s linear infinite;}
+
+    @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    .fade-in{animation:fadeIn .6s ease forwards;}
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.left-3{left:0.75rem}.top-1\/2{top:50%}.z-10{z-index:10}.my-5{margin-top:1.25rem;margin-bottom:1.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.mt-5{margin-top:1.25rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.hidden{display:none}.h-16{height:4rem}.h-2{height:0.5rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-px{height:1px}.min-h-screen{min-height:100vh}.w-16{width:4rem}.w-2{width:0.5rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-full{width:100%}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.flex-shrink-0{flex-shrink:0}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-amber-500\/30{border-color:rgb(245 158 11 / 0.3)}.border-red-700\/50{border-color:rgb(185 28 28 / 0.5)}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105 / var(--tw-border-opacity, 1))}.border-slate-700\/40{border-color:rgb(51 65 85 / 0.4)}.border-slate-700\/60{border-color:rgb(51 65 85 / 0.6)}.bg-amber-500\/10{background-color:rgb(245 158 11 / 0.1)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68 / var(--tw-bg-opacity, 1))}.bg-red-900\/30{background-color:rgb(127 29 29 / 0.3)}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-800\/50{background-color:rgb(30 41 59 / 0.5)}.bg-slate-800\/60{background-color:rgb(30 41 59 / 0.6)}.bg-slate-900\/80{background-color:rgb(15 23 42 / 0.8)}.p-1{padding:0.25rem}.p-4{padding:1rem}.p-7{padding:1.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pl-11{padding-left:2.75rem}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-semibold{font-weight:600}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.placeholder-slate-500::placeholder{--tw-placeholder-opacity:1;color:rgb(100 116 139 / var(--tw-placeholder-opacity, 1))}.opacity-25{opacity:0.25}.opacity-75{opacity:0.75}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:border-amber-500\/60:hover{border-color:rgb(245 158 11 / 0.6)}.hover\:bg-amber-500\/20:hover{background-color:rgb(245 158 11 / 0.2)}.hover\:text-slate-300:hover{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}</style></head>
+<body class="grid-bg flex items-center justify-center min-h-screen relative overflow-hidden">
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="relative z-10 w-full max-w-md px-4 fade-in">
+
+    <!-- Logo -->
+    <div class="text-center mb-8">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-4 shadow-2xl" style="background:linear-gradient(135deg,#FF8A00,#b45309);">
+        <!-- G-Shield SVG -->
+        <svg width="34" height="38" viewBox="0 0 34 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17 1L2 8.5v11C2 28.5 8.9 36.2 17 38c8.1-1.8 15-9.5 15-18.5v-11L17 1z" fill="rgba(255,255,255,0.12)" stroke="white" stroke-width="1.5"></path>
+          <text x="8" y="25" font-size="16" font-weight="800" fill="white" font-family="Cairo,sans-serif">غ</text>
+          <circle cx="27" cy="5" r="5" fill="#FF8A00"></circle>
+          <circle cx="27" cy="5" r="2.5" fill="white"></circle>
+        </svg>
+      </div>
+      <h1 class="text-3xl font-black text-white tracking-tight">
+        غوث <span style="color:#FF8A00;">AI</span>
+      </h1>
+      <p class="text-slate-400 text-sm mt-1">منصة قرارات الطوارئ الذكية</p>
+      <div class="flex items-center justify-center gap-2 mt-3">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 blink"></span>
+        <span class="text-xs font-semibold text-emerald-400 tracking-widest">بوابة الوصول الآمن</span>
+      </div>
+    </div>
+
+    <!-- Card -->
+    <div class="glow-card bg-slate-900/80 backdrop-blur border border-slate-700/60 rounded-2xl overflow-hidden relative">
+      <div class="scanline"></div>
+
+      <!-- Bar -->
+      <div class="bg-slate-800/50 px-6 py-3 flex items-center justify-between border-b border-slate-700/40">
+        <span class="text-xs text-slate-500 font-mono tracking-wider">AES-256 · TLS 1.3</span>
+        <div class="flex items-center gap-2">
+          <div class="w-2 h-2 rounded-full bg-emerald-400"></div>
+          <div class="w-2 h-2 rounded-full" style="background:#FF8A00;"></div>
+          <div class="w-2 h-2 rounded-full bg-red-500"></div>
+        </div>
+      </div>
+
+      <div class="p-7">
+
+        <!-- Role tabs -->
+        <div class="flex gap-2 mb-6 p-1 bg-slate-800/60 rounded-xl">
+          <button id="tab-cmd" onclick="setRole(&#39;commander&#39;)" class="flex-1 text-sm font-bold py-2 rounded-lg border transition-all tab-active">
+            🎖 قائد الحوادث
+          </button>
+          <button id="tab-dsp" onclick="setRole(&#39;dispatcher&#39;)" class="flex-1 text-sm font-bold py-2 rounded-lg border transition-all tab-inactive">
+            📡 المرسل الميداني
+          </button>
+        </div>
+
+        <!-- Form -->
+        <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+          <div>
+            <label class="text-xs font-bold text-slate-400 tracking-wide block mb-1.5">اسم المستخدم</label>
+            <input id="username" type="text" autocomplete="username" class="w-full bg-slate-800 border border-slate-600 rounded-xl px-4 py-3 text-slate-100 text-sm placeholder-slate-500 transition-all text-right" placeholder="أدخل اسم المستخدم">
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-400 tracking-wide block mb-1.5">كلمة المرور</label>
+            <div class="relative">
+              <input id="password" type="password" autocomplete="current-password" class="w-full bg-slate-800 border border-slate-600 rounded-xl px-4 py-3 text-slate-100 text-sm placeholder-slate-500 transition-all pl-11 text-right" placeholder="أدخل كلمة المرور">
+              <button type="button" onclick="togglePwd()" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Error -->
+          <div id="error-msg" class="hidden bg-red-900/30 border border-red-700/50 rounded-lg px-4 py-2.5 text-red-400 text-sm flex items-center gap-2">
+            <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+            </svg>
+            <span id="error-text">بيانات دخول غير صحيحة</span>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" id="login-btn" class="w-full text-white font-black py-3 rounded-xl transition-all active:scale-95 text-sm tracking-wide mt-2 flex items-center justify-center gap-2" style="background:linear-gradient(135deg,#FF8A00,#b45309);">
+            <span id="btn-text">تسجيل الدخول والمتابعة</span>
+            <svg id="btn-spinner" class="spinner w-4 h-4 hidden" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+            </svg>
+          </button>
+        </form>
+
+        <!-- Divider -->
+        <div class="flex items-center gap-3 my-5">
+          <div class="flex-1 h-px bg-slate-700"></div>
+          <span class="text-xs text-slate-500">أو</span>
+          <div class="flex-1 h-px bg-slate-700"></div>
+        </div>
+
+        <!-- Emergency demo -->
+        <button onclick="demoLogin()" class="w-full bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 hover:border-amber-500/60 text-amber-400 font-bold py-3 rounded-xl transition-all text-sm flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+          </svg>
+          دخول تجريبي طارئ (بدون بيانات)
+        </button>
+
+        <!-- Demo credentials -->
+        <div class="mt-5 bg-slate-800/50 border border-slate-700/40 rounded-xl p-4 space-y-2">
+          <p class="text-xs text-slate-500 font-bold tracking-widest mb-2">بيانات الدخول التجريبية</p>
+          <div class="flex justify-between text-xs">
+            <span class="font-mono text-slate-300 tracking-wider">commander / cmd2024</span>
+            <span class="text-slate-400">القائد:</span>
+          </div>
+          <div class="flex justify-between text-xs">
+            <span class="font-mono text-slate-300 tracking-wider">dispatcher / dsp2024</span>
+            <span class="text-slate-400">المرسل:</span>
+          </div>
+          <div class="flex justify-between text-xs">
+            <span class="font-mono text-slate-300 tracking-wider">analyst / ana2024</span>
+            <span class="text-slate-400">المحلل:</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-center text-xs text-slate-600 mt-5">
+      منصة غوث AI الإصدار 2.0 · جميع عمليات الوصول مسجّلة ومراقبة
+    </p>
+  </div>
+
+  <script>
+    let selectedRole = 'commander';
+
+    fetch('/api/auth/me').then(r=>r.json()).then(d=>{
+      if(d.success) window.location.href='/dashboard.html';
+    }).catch(()=>{});
+
+    function setRole(role) {
+      selectedRole = role;
+      const isCmd = role === 'commander';
+      document.getElementById('tab-cmd').className = 'flex-1 text-sm font-bold py-2 rounded-lg border transition-all ' + (isCmd?'tab-active':'tab-inactive');
+      document.getElementById('tab-dsp').className = 'flex-1 text-sm font-bold py-2 rounded-lg border transition-all ' + (!isCmd?'tab-active':'tab-inactive');
+      document.getElementById('username').value = isCmd ? 'commander' : 'dispatcher';
+      document.getElementById('password').value = isCmd ? 'cmd2024'  : 'dsp2024';
+    }
+    setRole('commander');
+
+    function togglePwd() {
+      const inp = document.getElementById('password');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const btn = document.getElementById('login-btn');
+      const txt = document.getElementById('btn-text');
+      const spn = document.getElementById('btn-spinner');
+      const err = document.getElementById('error-msg');
+      btn.disabled = true;
+      txt.textContent = 'جارٍ التحقق...';
+      spn.classList.remove('hidden');
+      err.classList.add('hidden');
+
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+
+      try {
+        const res  = await fetch('/api/auth/login', {
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({username,password})
+        });
+        const data = await res.json();
+        if (data.success) {
+          txt.textContent = 'تم منح الوصول ✓';
+          setTimeout(() => { window.location.href = '/dashboard.html'; }, 500);
+        } else {
+          document.getElementById('error-text').textContent = 'بيانات دخول غير صحيحة. الوصول مرفوض.';
+          err.classList.remove('hidden');
+          document.getElementById('login-form').classList.add('shake');
+          setTimeout(() => document.getElementById('login-form').classList.remove('shake'), 400);
+          btn.disabled = false;
+          txt.textContent = 'تسجيل الدخول والمتابعة';
+          spn.classList.add('hidden');
+        }
+      } catch(ex) {
+        document.getElementById('error-text').textContent = 'خطأ في الاتصال. حاول مجدداً.';
+        err.classList.remove('hidden');
+        btn.disabled = false;
+        txt.textContent = 'تسجيل الدخول والمتابعة';
+        spn.classList.add('hidden');
+      }
+    }
+
+    function demoLogin() {
+      document.getElementById('username').value = 'demo';
+      document.getElementById('password').value = 'demo';
+      handleLogin(new Event('submit'));
+    }
+  </script>
+<script src="https://replit-cdn.com/replit-pill/replit-pill.global.js" data-repl-id="309cbb83-1e45-4500-a0fa-6da139a8ffad"></script>
+
+</body></html>
